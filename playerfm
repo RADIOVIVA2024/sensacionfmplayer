@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+Put your HTML text here<!DOCTYPE html>
 
 <html lang="es">
 
@@ -118,7 +118,7 @@
       border-radius: 50%;
       background: none;
       overflow: hidden;
-      margin-top: 40px;
+      margin-top: 50px;
       box-shadow: 0 0 20px rgba(0,0,0,0.4);
     }
     .logo img {
@@ -570,7 +570,7 @@ overlay-bottom {
         z-index: 9999;
         top: 0;
         left: -200px; /* Inicialmente el menú estará completamente oculto */
-        background: url('https://i.ibb.co/FbyCtHSc/IMG-20250627-193124.jpg') no-repeat center center; background-size: cover;
+        background: url('https://nervecentre.s3-assets.com/_690x690_crop_center-center_100_none/1_2025-08-13-151118_hhsd.jpg') no-repeat center center; background-size: cover;
         background-size: cover; /* Estirando la imagen de fondo para cubrir todo el menú de arriba a abajo */
         box-shadow: 4px 0 6px rgba(0, 0, 0, 0.5); /* Sombra detallada */
         transition: 0.3s;
@@ -652,7 +652,7 @@ overlay-bottom {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: url('https://i.ibb.co/FbyCtHSc/IMG-20250627-193124.jpg') no-repeat center -125px;
+    background: url('https://nervecentre.s3-assets.com/_690x690_crop_center-center_100_none/1_2025-08-13-151118_hhsd.jpg') no-repeat center -125px;
     background-size: cover;
     z-index: 0;
     pointer-events: none;
@@ -703,7 +703,7 @@ overlay-bottom {
 <div class="ondas-circulares">
 <span></span><span></span><span></span>
 </div>
-<img alt="Sensacion FM Estereo" id="logo-img" src="https://i.postimg.cc/0jZXnGPh/sssssss.png"/>
+<img alt="Sensacion FM Estereo" id="logo-img" src="https://i.postimg.cc/2ScvRgx2/logoshd.png"/>
 </div>
 <div class="ecualizador estilo-normal" style="
     position: absolute;
@@ -749,8 +749,8 @@ overlay-bottom {
 <div class="barra"></div>
 <div class="barra"></div>
 </div>
-<div class="envivo" style="position: absolute; top: 400px; left: 50%; transform: translateX(-50%); background-color: red; color: white; padding: 5px 15px; font-size: 14px; font-weight: bold; border-radius: 4px; z-index: 4; box-shadow: 0 0 5px black;">EN VIVO</div>
-<h1 style="position: absolute; top: 430px; left: 50%; transform: translateX(-50%); color: white; font-size: 24px; font-weight: bold; z-index: 3; white-space: nowrap; text-align: center;">SENSACION FM ESTEREO </h1>
+<div class="envivo" style="position: absolute; top: 400px; left: 50%; transform: translateX(-50%); background-color: red; color: white; padding: 5px 15px; font-size: 14px; font-weight: bold; border-radius: 5px; z-index: 4; box-shadow: 0 0 5px black;">:::EN VIVO:::</div>
+<h1 style="position: absolute; top: 430px; left: 50%; transform: translateX(-50%); color: white; font-size: 24px; font-weight: bold; z-index: 3; white-space: nowrap; text-align: center;">SENSACIÓN FM ESTÉREO </h1>
 <div class="frase-rotativa" style="position: absolute;
     top: 456px;
     left: 50%;
@@ -761,9 +761,9 @@ overlay-bottom {
     z-index: 3;
     text-align: center;
     min-height: 1.2em;">
-<span id="frase-texto">Transmite desde Colombia </span>
+<span id="frase-texto">La emisora juvenil</span>
 </div>
-<button class="player-btn" onclick="togglePlay()" style="position: absolute; top: 510px; left: 5%; transform: translateX(0); width: 130px; height: 130px; font-size: 70px; color: green; background: white; border: 4px solid green;">
+<button class="player-btn" onclick="togglePlay()" style="position: absolute; top: 510px; left: 35%; transform: translateX(0); width: 130px; height: 130px; font-size: 70px; color: green; background: white; border: 4px solid green;">
 <svg fill="green" height="90" viewbox="0 0 24 24" width="90" xmlns="http://www.w3.org/2000/svg">
 <path d="M8 5v14l11-7z"></path>
 </svg>
@@ -800,7 +800,7 @@ audio.play().then(() => {
       artist: "SENSACION FM ESTEREO -",
       album: "En Vivo",
       artwork: [
-        { src: caratula || "https://i.postimg.cc/0jZXnGPh/sssssss.png", sizes: "300x300", type: "image/jpeg" }
+        { src: caratula || "https://i.postimg.cc/2ScvRgx2/logoshd.png", sizes: "300x300", type: "image/jpeg" }
       ]
     });
   }
@@ -911,12 +911,12 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script><script>
 const frases = [
-  "Tocamos de todo",
+  "Sonamos de todo",
   "Éxitos juveniles",
-  "Toda la cumbia",
-  "Más Musica",
+  "Toda la musica",
+  "Para ti",
   "La Emisora Juvenil",
-  "RADIO EN VIVO"
+  "TU RADIO EN VIVO"
 ];
 let i = 0;
 setInterval(() => {
@@ -929,7 +929,7 @@ setTimeout(function() {
 const source = new EventSource("https://api.zeno.fm/mounts/metadata/subscribe/r9mbyqtxd5zuv");
 
 function buscarEniTunes(titulo) {
-  return fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(titulo)}&limit=1`)
+  return fetch(`https://itunes.apple.com/search?ter=${encodeURIComponent(titulo)}&limit=1`)
     .then(res => res.json())
     .then(json => {
       if (json.results && json.results.length > 0) {
@@ -963,14 +963,14 @@ source.onmessage = async function(event) {
     caratula = await buscarEnDeezer(titulo);
   }
 
-  logo.src = caratula || "https://i.postimg.cc/0jZXnGPh/sssssss.png";
+  logo.src = caratula || "https://i.postimg.cc/2ScvRgx2/logoshd.png";
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: titulo,
         artist: "Sensacion FM Estereo",
         album: "En Vivo",
         artwork: [
-          { src: caratula || "https://i.postimg.cc/0jZXnGPh/sssssss.png", sizes: "300x300", type: "image/jpeg" }
+          { src: caratula || "https://i.postimg.cc/2ScvRgx2/logoshd.png", sizes: "300x300", type: "image/jpeg" }
         ]
       });
     }
@@ -981,7 +981,7 @@ source.onmessage = async function(event) {
         artist: "Sensacion FM Estereo",
         album: "La Emisora Juvenil",
         artwork: [
-          { src: caratula || "https://i.postimg.cc/0jZXnGPh/sssssss.png", sizes: "300x300", type: "image/jpeg" }
+          { src: caratula || "https://i.postimg.cc/2ScvRgx2/logoshd.png", sizes: "300x300", type: "image/jpeg" }
         ]
       });
     }
@@ -992,7 +992,7 @@ source.onmessage = async function(event) {
       artist: "Sensacion Fm Estereo",
       album: "La Emisora Juvenil",
       artwork: [
-        { src: caratula || "https://i.postimg.cc/0jZXnGPh/sssssss.png", sizes: "300x300", type: "image/jpeg" }
+        { src: caratula || "https://i.postimg.cc/2ScvRgx2/logoshd.png", sizes: "300x300", type: "image/jpeg" }
       ]
     });
   }
@@ -1112,7 +1112,7 @@ f
   <p>Implementamos medidas de seguridad físicas, electrónicas y administrativas para proteger sus datos contra accesos no autorizados, uso indebido o divulgación.</p>
 
   <h3>4. Compartir información</h3>
-  <p><strong>STREAMING DELGADO</strong> no vende ni alquila su información personal a terceros. Solo compartiremos sus datos cuando sea necesario para cumplir con requisitos legales o colaborar con proveedores tecnológicos bajo acuerdos de confidencialidad.</p>
+  <p><strong>STREA DJ WILMER BARRIOS g> no vende ni alquila su información personal a terceros. Solo compartiremos sus datos cuando sea necesario para cumplir con requisitos legales o colaborar con proveedores tecnológicos bajo acuerdos de confidencialidad.</p>
 
   <h3>5. Derechos del usuario</h3>
   <p>Usted tiene derecho a acceder, corregir o eliminar su información, y a retirar su consentimiento para el uso de datos.</p>
